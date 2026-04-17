@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAIC - Nexus Afrik International Consulting</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --terre: #3d2b1f;
+    --savane: #6b7c3a;
+    --feuille: #8aab4a;
+    --or: #c8a84b;
+    --sable: #e8d9b8;
+    --creme: #f5f0e8;
+    --blanc: #fafaf7;
+    --nuit: #1a1a14;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--blanc);
+    color: var(--terre);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(250,250,247,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(61,43,31,0.08);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--savane);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--or); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--terre);
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--savane); }
+  .nav-cta {
+    background: var(--savane);
+    color: var(--blanc) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 2px;
+    opacity: 1 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--terre) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    background: var(--nuit);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10rem 5rem 6rem 5rem;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--creme);
+    margin-bottom: 1.8rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--feuille);
+  }
+  .hero-subtitle {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: rgba(232,217,184,0.75);
+    max-width: 28rem;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--or);
+    color: var(--nuit);
+    padding: 0.9rem 2rem;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--feuille); transform: translateY(-2px); }
+  .btn-ghost {
+    border: 1px solid rgba(232,217,184,0.35);
+    color: var(--creme);
+    padding: 0.9rem 2rem;
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    border-radius: 2px;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--or); background: rgba(200,168,75,0.08); }
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: saturate(0.7) brightness(0.85);
+  }
+  .hero-right::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--nuit) 0%, transparent 45%);
+  }
+  .hero-badge {
+    position: absolute;
+    bottom: 3rem; right: 3rem;
+    z-index: 3;
+    background: var(--or);
+    color: var(--nuit);
+    padding: 1.2rem 1.5rem;
+    text-align: center;
+    border-radius: 2px;
+  }
+  .hero-badge .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    line-height: 1;
+    display: block;
+  }
+  .hero-badge .label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    opacity: 0.8;
+  }
+  .hero-decoration {
+    position: absolute;
+    width: 280px; height: 280px;
+    border: 1px solid rgba(200,168,75,0.15);
+    border-radius: 50%;
+    bottom: -80px; left: -80px;
+    z-index: 1;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--savane);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .stat-item {
+    padding: 2.2rem 2rem;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.12);
+    position: relative;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--or);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(250,250,247,0.75);
+    font-weight: 400;
+    margin-top: 0.3rem;
+    display: block;
+  }
+
+  /* SECTION BASE */
+  section { padding: 7rem 4rem; }
+  .section-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--savane);
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.2vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--terre);
+    margin-bottom: 1.5rem;
+  }
+  .section-lead {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: rgba(61,43,31,0.7);
+    max-width: 42rem;
+    font-weight: 300;
+  }
+
+  /* VISION */
+  .vision {
+    background: var(--creme);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .vision-content {}
+  .vision-values {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(61,43,31,0.1);
+  }
+  .value-card {
+    background: var(--blanc);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .value-card:hover { background: var(--savane); }
+  .value-card:hover .value-name { color: var(--blanc); }
+  .value-card:hover .value-desc { color: rgba(255,255,255,0.75); }
+  .value-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+  .value-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--terre);
+    margin-bottom: 0.5rem;
+    transition: color 0.3s;
+  }
+  .value-desc {
+    font-size: 0.87rem;
+    line-height: 1.6;
+    color: rgba(61,43,31,0.65);
+    font-weight: 300;
+    transition: color 0.3s;
+  }
+
+  /* SERVICES */
+  .services { background: var(--blanc); }
+  .services-header { margin-bottom: 4rem; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    background: rgba(61,43,31,0.08);
+    margin-top: 3rem;
+  }
+  .service-card {
+    background: var(--blanc);
+    padding: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.35s;
+    cursor: default;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--or);
+    transition: height 0.4s;
+  }
+  .service-card:hover { background: var(--nuit); }
+  .service-card:hover::before { height: 100%; }
+  .service-card:hover .service-num { color: var(--or); }
+  .service-card:hover .service-name { color: var(--creme); }
+  .service-card:hover .service-text { color: rgba(232,217,184,0.65); }
+  .service-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(61,43,31,0.08);
+    line-height: 1;
+    margin-bottom: 1.2rem;
+    transition: color 0.35s;
+  }
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--terre);
+    margin-bottom: 1rem;
+    transition: color 0.35s;
+  }
+  .service-text {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: rgba(61,43,31,0.65);
+    font-weight: 300;
+    transition: color 0.35s;
+  }
+
+  /* ZONES */
+  .zones {
+    background: var(--terre);
+    padding: 7rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .zones::before {
+    content: 'AFRIQUE';
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 18vw;
+    font-weight: 900;
+    color: rgba(255,255,255,0.025);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .zones .section-title { color: var(--creme); }
+  .zones .section-tag { color: var(--or); }
+  .zones .section-lead { color: rgba(232,217,184,0.7); }
+  .zones-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 4rem;
+    position: relative;
+    z-index: 2;
+  }
+  .zone-card {
+    border: 1px solid rgba(200,168,75,0.2);
+    padding: 2rem;
+    border-radius: 2px;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .zone-card:hover {
+    border-color: var(--or);
+    background: rgba(200,168,75,0.06);
+  }
+  .zone-flag { font-size: 2rem; margin-bottom: 1rem; }
+  .zone-region {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--or);
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+  .zone-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--creme);
+    margin-bottom: 0.6rem;
+  }
+  .zone-desc {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: rgba(232,217,184,0.55);
+    font-weight: 300;
+  }
+
+  /* EQUIPE */
+  .team { background: var(--creme); }
+  .team-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 3rem;
+    align-items: start;
+    background: var(--blanc);
+    padding: 3rem;
+    border-left: 4px solid var(--or);
+    margin-top: 3rem;
+  }
+  .team-avatar {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--savane), var(--feuille));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--blanc);
+    flex-shrink: 0;
+  }
+  .team-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--terre);
+    margin-bottom: 0.3rem;
+  }
+  .team-title {
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--savane);
+    font-weight: 500;
+    margin-bottom: 1.2rem;
+  }
+  .team-bio {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: rgba(61,43,31,0.7);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+  .team-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .tag {
+    background: rgba(107,124,58,0.1);
+    color: var(--savane);
+    padding: 0.3rem 0.8rem;
+    font-size: 0.78rem;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+
+  /* CONTACT */
+  .contact {
+    background: var(--nuit);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .contact-info {
+    padding: 7rem 5rem;
+  }
+  .contact-info .section-tag { color: var(--or); }
+  .contact-info .section-title { color: var(--creme); }
+  .contact-info .section-lead { color: rgba(232,217,184,0.65); margin-bottom: 3rem; }
+  .contact-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+    padding-bottom: 1.8rem;
+    border-bottom: 1px solid rgba(200,168,75,0.12);
+  }
+  .contact-detail:last-child { border-bottom: none; }
+  .contact-icon {
+    width: 42px; height: 42px;
+    background: rgba(200,168,75,0.12);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .contact-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--or);
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+  .contact-value {
+    font-size: 0.95rem;
+    color: rgba(232,217,184,0.85);
+    font-weight: 300;
+  }
+  .contact-form-side {
+    background: var(--terre);
+    padding: 7rem 5rem;
+  }
+  .contact-form-side .section-tag { color: var(--or); }
+  .contact-form-side .section-title { color: var(--creme); margin-bottom: 2.5rem; }
+  .form-group { margin-bottom: 1.5rem; }
+  .form-label {
+    display: block;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(232,217,184,0.6);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  .form-input, .form-textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(200,168,75,0.2);
+    color: var(--creme);
+    padding: 0.85rem 1.1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.93rem;
+    border-radius: 2px;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--or);
+    background: rgba(200,168,75,0.06);
+  }
+  .form-textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    background: var(--or);
+    color: var(--nuit);
+    border: none;
+    padding: 1rem 2.2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    border-radius: 2px;
+    width: 100%;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .form-submit:hover { background: var(--feuille); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--nuit);
+    border-top: 1px solid rgba(200,168,75,0.15);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--savane);
+  }
+  .footer-logo span { color: var(--or); }
+  .footer-copy {
+    font-size: 0.8rem;
+    color: rgba(232,217,184,0.35);
+    font-weight: 300;
+  }
+  .footer-tagline {
+    font-size: 0.78rem;
+    color: rgba(232,217,184,0.35);
+    font-style: italic;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow { animation: fadeUp 0.7s ease 0.2s both; }
+  .hero-title { animation: fadeUp 0.7s ease 0.4s both; }
+  .hero-subtitle { animation: fadeUp 0.7s ease 0.6s both; }
+  .hero-actions { animation: fadeUp 0.7s ease 0.8s both; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { height: 45vh; }
+    .hero-left { padding: 8rem 2rem 4rem; }
+    section { padding: 5rem 1.5rem; }
+    .vision, .contact { grid-template-columns: 1fr; }
+    .contact-info, .contact-form-side { padding: 4rem 2rem; }
+    .services-grid, .zones-grid { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: 1fr 1fr; }
+    .team-card { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.8rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">N<span>A</span>IC</div>
+  <ul class="nav-links">
+    <li><a href="#vision">Vision</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#zones">Zones d'intervention</a></li>
+    <li><a href="#equipe">Équipe</a></li>
+    <li><a href="#contact" class="nav-cta">Nous contacter</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Nexus Afrik International Consulting</p>
+    <h1 class="hero-title">
+      Innovation <em>durable</em><br>pour l'Afrique<br>de demain
+    </h1>
+    <p class="hero-subtitle">
+      Un cabinet de consultance ancré dans les réalités africaines, spécialisé dans le développement des systèmes alimentaires, l'évaluation de programmes et le renforcement des capacités locales.
+    </p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">Nos services</a>
+      <a href="#contact" class="btn-ghost">Collaborer avec nous</a>
+    </div>
+    <div class="hero-decoration"></div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-img"
+      src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900&q=80"
+      alt="Agriculture durable en Afrique">
+    <div class="hero-badge">
+      <span class="num">30+</span>
+      <span class="label">années<br>d'expérience</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num">15+</span>
+    <span class="stat-label">Pays d'intervention</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">30+</span>
+    <span class="stat-label">Ans d'expertise terrain</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">4</span>
+    <span class="stat-label">Domaines clés</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">100%</span>
+    <span class="stat-label">Ancrage local</span>
+  </div>
+</div>
+
+<!-- VISION -->
+<section class="vision" id="vision">
+  <div class="vision-content">
+    <p class="section-tag">Notre raison d'être</p>
+    <h2 class="section-title">Un développement qui part<br>du terrain</h2>
+    <p class="section-lead">
+      NAIC s'engage à contribuer au développement socio-économique de l'Afrique par des solutions innovantes et durables. Nos interventions s'articulent autour de la jeunesse, du genre, des dynamiques de souveraineté et des enjeux environnementaux pour un impact réel et durable.
+    </p>
+  </div>
+  <div class="vision-values">
+    <div class="value-card">
+      <div class="value-icon">🌱</div>
+      <div class="value-name">Durabilité</div>
+      <div class="value-desc">Des solutions pensées pour durer, en harmonie avec les écosystèmes locaux.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🤝</div>
+      <div class="value-name">Inclusion</div>
+      <div class="value-desc">Jeunesse, genre, communautés marginalisées - personne n'est laissé de côté.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">💡</div>
+      <div class="value-name">Innovation</div>
+      <div class="value-desc">Des approches nouvelles qui conjuguent savoirs locaux et méthodes éprouvées.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🔄</div>
+      <div class="value-name">Transformation</div>
+      <div class="value-desc">Un changement structurel, pas seulement des résultats immédiats.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <p class="section-tag">Ce que nous faisons</p>
+    <h2 class="section-title">Nos domaines<br>d'intervention</h2>
+    <p class="section-lead">
+      De la conception de stratégies à l'évaluation d'impact, NAIC offre un accompagnement complet aux acteurs du développement en Afrique subsaharienne.
+    </p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-name">Stratégies & Politiques</div>
+      <p class="service-text">Conception de stratégies sectorielles et de politiques publiques pour promouvoir des systèmes alimentaires durables. Accompagnement des gouvernements et organisations dans leur planification à long terme.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-name">Études & Analyses</div>
+      <p class="service-text">Réalisation d'études approfondies sur les dynamiques agricoles, économiques et sociales. Diagnostic de filières, analyses de chaînes de valeur, cartographie des acteurs et des besoins.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-name">Suivi & Évaluation</div>
+      <p class="service-text">Mise en place de systèmes de suivi-évaluation rigoureux et participatifs pour mesurer l'impact des initiatives de développement. Évaluations à mi-parcours et finales selon les standards CAD-OCDE.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-name">Renforcement des Capacités</div>
+      <p class="service-text">Formation et accompagnement des acteurs locaux - organisations paysannes, institutions, ONG - sur la gestion de projets durables, l'agroécologie et le développement inclusif.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-name">Finance Inclusive</div>
+      <p class="service-text">Développement de produits financiers adaptés aux besoins des agriculteurs et entrepreneurs locaux. Appui aux institutions de microfinance et aux mécanismes de financement des filières agricoles.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <div class="service-name">Communication & Marketing Durable</div>
+      <p class="service-text">Élaboration de stratégies de communication adaptées aux contextes locaux. Valorisation des initiatives de développement et mobilisation des parties prenantes autour de visions partagées.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ZONES -->
+<section class="zones" id="zones">
+  <p class="section-tag">Présence géographique</p>
+  <h2 class="section-title">Là où nous intervenons</h2>
+  <p class="section-lead">
+    Ancré dans le bassin du Sine-Saloum au Sénégal, NAIC intervient à travers l'Afrique de l'Ouest et la région des Grands Lacs, avec des partenariats en Europe pour une coopération Nord-Sud équilibrée.
+  </p>
+  <div class="zones-grid">
+    <div class="zone-card">
+      <div class="zone-flag">🇸🇳</div>
+      <div class="zone-region">Afrique de l'Ouest</div>
+      <div class="zone-name">Sénégal (Siège)</div>
+      <div class="zone-desc">Kaolack, Kaffrine, Fatick - bassin du Sine-Saloum. Ancrage historique et terrain de référence.</div>
+    </div>
+    <div class="zone-card">
+      <div class="zone-flag">🌍</div>
+      <div class="zone-region">Afrique de l'Ouest</div>
+      <div class="zone-name">Sous-région ouest-africaine</div>
+      <div class="zone-desc">Mali, Burkina Faso, Guinée, Mauritanie, Niger. Interventions en développement rural et chaînes de valeur.</div>
+    </div>
+    <div class="zone-card">
+      <div class="zone-flag">🌿</div>
+      <div class="zone-region">Afrique centrale</div>
+      <div class="zone-name">Région des Grands Lacs</div>
+      <div class="zone-desc">RDC, Rwanda, Burundi. Expérience en évaluation de programmes de développement agricole.</div>
+    </div>
+    <div class="zone-card">
+      <div class="zone-flag">🇧🇪</div>
+      <div class="zone-region">Europe</div>
+      <div class="zone-name">Belgique</div>
+      <div class="zone-desc">Partenariats avec COTA, Humundi/Kampani, Broederlijk Delen. Coopération Nord-Sud en évaluation.</div>
+    </div>
+    <div class="zone-card">
+      <div class="zone-flag">🇫🇷</div>
+      <div class="zone-region">Europe</div>
+      <div class="zone-name">France</div>
+      <div class="zone-desc">Collaboration avec des organisations de solidarité internationale (AFD, F3E, CFSI). Expertise partagée.</div>
+    </div>
+    <div class="zone-card">
+      <div class="zone-flag">🌐</div>
+      <div class="zone-region">International</div>
+      <div class="zone-name">Partenariats en cours</div>
+      <div class="zone-desc">Ouverture à de nouveaux mandats en Afrique subsaharienne et en coopération internationale.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPE -->
+<section class="team" id="equipe">
+  <p class="section-tag">Direction</p>
+  <h2 class="section-title">L'expertise à votre service</h2>
+  <p class="section-lead">
+    NAIC repose sur un leadership de terrain, combinant plus de 30 ans d'expérience internationale à une connaissance intime des réalités africaines.
+  </p>
+  <div class="team-card">
+    <div class="team-avatar">TS</div>
+    <div>
+      <div class="team-name">Tocoma Sy</div>
+      <div class="team-title">Directeur Général - Fondateur</div>
+      <p class="team-bio">
+        Consultant international senior avec plus de 30 ans d'expérience dans le développement rural, les chaînes de valeur agricoles, l'agroécologie et l'évaluation de programmes. Basé à Kaolack au cœur du bassin du Sine-Saloum, il apporte une légitimité terrain incontestable et une posture résolument non-eurocentrée dans l'approche du développement africain. Ses mandats l'ont conduit à travers l'Afrique de l'Ouest, la région des Grands Lacs et en collaboration étroite avec des organisations européennes de coopération internationale.
+      </p>
+      <div class="team-tags">
+        <span class="tag">Développement rural</span>
+        <span class="tag">Agroécologie</span>
+        <span class="tag">Évaluation de programmes</span>
+        <span class="tag">Chaînes de valeur</span>
+        <span class="tag">Afrique de l'Ouest</span>
+        <span class="tag">Finance inclusive</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-info">
+    <p class="section-tag">Travaillons ensemble</p>
+    <h2 class="section-title">Entrons<br>en contact</h2>
+    <p class="section-lead">
+      Un projet, une évaluation, un partenariat en vue ? Nous sommes disponibles pour discuter de vos besoins et explorer comment NAIC peut contribuer à vos objectifs.
+    </p>
+    <div class="contact-detail">
+      <div class="contact-icon">✉️</div>
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-value">tocoma.sy@gmail.com</div>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-icon">📍</div>
+      <div>
+        <div class="contact-label">Siège social</div>
+        <div class="contact-value">Kaolack, Sénégal<br>Bassin du Sine-Saloum</div>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-icon">🌍</div>
+      <div>
+        <div class="contact-label">Zone d'intervention</div>
+        <div class="contact-value">Afrique subsaharienne<br>& partenariats européens</div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-form-side">
+    <p class="section-tag">Message direct</p>
+    <h2 class="section-title">Écrivez-nous</h2>
+    <div class="form-group">
+      <label class="form-label">Votre nom</label>
+      <input type="text" class="form-input" placeholder="Nom complet">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Organisation</label>
+      <input type="text" class="form-input" placeholder="Nom de votre structure">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-input" placeholder="votre@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Votre message</label>
+      <textarea class="form-textarea" placeholder="Décrivez votre projet ou votre demande..."></textarea>
+    </div>
+    <button class="form-submit">Envoyer le message</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">N<span>A</span>IC</div>
+  <div class="footer-copy">© 2025 Nexus Afrik International Consulting. Tous droits réservés.</div>
+  <div class="footer-tagline">Innovation durable pour un développement inclusif en Afrique</div>
+</footer>
+
+</body>
+</html>
